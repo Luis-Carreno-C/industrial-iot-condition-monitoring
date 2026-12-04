@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Credentials and secrets
+.env
+.env.*
+!.env.example
+
+# Generated data
+data/
+checkpoints/
+logs/
+
+# Testing
+.pytest_cache/
+
+# Operating system
+Thumbs.db
+.DS_Store
