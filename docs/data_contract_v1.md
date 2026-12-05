@@ -20,6 +20,8 @@ El productor (simulador Python) entrega telemetría al consumidor (Databricks). 
 
 ## 2. Inventario de equipos y sensores
 
+Cada bomba tiene dos sensores, uno de temperatura y uno de vibración.
+
 | equipment_id | sensor_id | sensor_type | unit |
 |---|---|---|---|
 | PUMP-001 | TEMP-001 | temperature | C |
@@ -113,6 +115,7 @@ Propuesta de desempate entre equivalentes: `ingest_time`, `source_file`, `event_
 | Válido e inválido | 62,3 y 999 C, misma clave | Una válida y una en cuarentena |
 | Conflicto | 62,3 y 95 C, misma clave | Ambos en cuarentena, ninguna medición válida para esa clave |
 | Conflicto tardío | 95 C llega después de publicar 62,3 C | Retirar clave de Silver válida y actualizar indicadores |
+| Conflicto de identidad (caso propuesto) | Dos registros por lo demás válidos con el mismo `event_id` y dos Business Keys distintas | Excluir ambos registros de Silver válida y conservar en cuarentena el `event_id`, ambas claves, el motivo y los metadatos de origen para trazabilidad |
 | Ausencia | Falta una medición programada | Brecha de cobertura; no imputar cero |
 | Reintento | Reprocesar los mismos archivos o eventos | Mismo resultado lógico, sin multiplicar mediciones ni cuarentena lógica |
 
@@ -122,4 +125,6 @@ Criterio general: conciliar registros de Bronze con sus disposiciones (válidos 
 
 `schema_version` identifica el contrato del productor. Cambios de campos obligatorios, significado, tipos o identidad requieren revisión de compatibilidad y una nueva versión según su impacto. Incorporar otro sensor con el esquema existente requiere actualizar el inventario y sus reglas, no necesariamente cambiar el esquema.
 
-Decisiones aprobadas: tres bombas, dos variables por bomba, Long Format, Business Key compuesta y política de conflictos. Los detalles operativos restantes (UUID v5, desempate, dominio, estado del sensor, frecuencia, periodo y NDJSON) son defaults de diseño propuestos para el MVP, sujetos a validación y revisión. No se han ejecutado pruebas ni confirmado Volumes/Auto Loader en la cuenta concreta.
+Decisiones aprobadas para el MVP: tres bombas centrífugas de pulpa con dos sensores por bomba, Long Format, NDJSON en UTF-8, muestreo cada 60 segundos por sensor durante siete días y 60.480 mediciones nominales antes de defectos. Se aprueban los timestamps UTC, la Business Key compuesta `(sensor_id, event_time)`, la validación previa a la deduplicación y la política de la sección 6 para registros equivalentes, inválidos y contradictorios.
+
+Propuestas pendientes de validación y revisión: UUID v5, el valor de su namespace, la serialización exacta de la Business Key, los dominios físicos de validación, los umbrales operacionales, el manejo de `sensor_status` y el desempate entre equivalentes. No se han ejecutado pruebas ni confirmado Volumes/Auto Loader en la cuenta concreta.

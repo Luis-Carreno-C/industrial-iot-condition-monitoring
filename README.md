@@ -43,8 +43,8 @@ Python Simulator
 
 ## MVP Scope
 
-- 3 slurry pumps.
-- 6 sensors.
+- 3 centrifugal slurry pumps.
+- 6 sensors, 2 per pump.
 - Bearing temperature and RMS vibration velocity.
 - One measurement per sensor per minute.
 - 7 days of synthetic telemetry.
@@ -57,7 +57,10 @@ See [Telemetry Data Contract](docs/data_contract_v1.md).
 
 ## Project Status
 
-Under development — Phase 0: Environment and Design.
+- Phase 0 — Environment and Design (completed).
+- Phase 1 — Industrial IoT Telemetry Simulator (active).
+- Task 1.1 — Codex repository onboarding and read-only inspection (completed).
+- Next task: 1.2 — Python virtual environment.
 
 ## Disclaimer
 
