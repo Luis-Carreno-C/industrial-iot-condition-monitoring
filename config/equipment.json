@@ -1,0 +1,49 @@
+{
+  "equipment": [
+    {
+      "equipment_id": "PUMP-001",
+      "sensors": [
+        {
+          "sensor_id": "TEMP-001",
+          "sensor_type": "temperature",
+          "unit": "C"
+        },
+        {
+          "sensor_id": "VIB-001",
+          "sensor_type": "vibration",
+          "unit": "mm/s"
+        }
+      ]
+    },
+    {
+      "equipment_id": "PUMP-002",
+      "sensors": [
+        {
+          "sensor_id": "TEMP-002",
+          "sensor_type": "temperature",
+          "unit": "C"
+        },
+        {
+          "sensor_id": "VIB-002",
+          "sensor_type": "vibration",
+          "unit": "mm/s"
+        }
+      ]
+    },
+    {
+      "equipment_id": "PUMP-003",
+      "sensors": [
+        {
+          "sensor_id": "TEMP-003",
+          "sensor_type": "temperature",
+          "unit": "C"
+        },
+        {
+          "sensor_id": "VIB-003",
+          "sensor_type": "vibration",
+          "unit": "mm/s"
+        }
+      ]
+    }
+  ]
+}
